@@ -10,6 +10,11 @@ body{
     font-family:serif;
 }
 
+img,
+video{
+    max-width:100%;
+}
+
 .hero{
     position:relative;
     height:100vh;
@@ -213,7 +218,7 @@ body{
 
     display:flex;
     flex-direction:column;
-    margin-right:20
+    margin-right:20px;
 }
 
 .image-track img{
@@ -684,9 +689,180 @@ body{
 }
 
 @media (max-width:900px){
+    .hero{
+        min-height:100svh;
+        height:100svh;
+        padding:24px;
+    }
+
+    .navbar{
+        top:24px;
+        width:calc(100% - 48px);
+        gap:18px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .navbar ul{
+        gap:18px;
+        font-size:.85rem;
+    }
+
+    .navbar button{
+        display:none;
+    }
+
+    .hero-text{
+        font-size:18vw;
+        letter-spacing:0;
+        white-space:normal;
+        text-align:center;
+        line-height:.88;
+        width:min(92vw,520px);
+    }
+
+    .circle{
+        width:70vw;
+        height:70vw;
+        max-width:360px;
+        max-height:360px;
+    }
+
+    .model{
+        width:68vw;
+        max-width:340px;
+    }
+
+    .about-section{
+        min-height:auto;
+        display:block;
+    }
+
+    .about-left{
+        position:relative;
+        top:auto;
+        min-height:100svh;
+        height:auto;
+        padding:100px 7vw 80px;
+    }
+
+    .about-left h2{
+        font-size:clamp(3.2rem,15vw,6rem);
+        margin-bottom:34px;
+    }
+
+    .about-left p{
+        max-width:none;
+        font-size:1rem;
+        line-height:1.75;
+    }
+
+    .circle-line{
+        width:125vw;
+        height:125vw;
+        left:-92vw;
+    }
+
+    .about-right{
+        overflow:hidden;
+    }
+
+    .image-track{
+        transform:none !important;
+        margin-right:0;
+    }
+
+    .image-track img{
+        height:78svh;
+        margin-bottom:0;
+    }
+
+    .gallery{
+        height:210svh;
+    }
+
+    .gallery-grid{
+        height:100svh;
+    }
+
+    .top-wide{
+        width:72vw;
+        height:21svh;
+        left:5vw;
+        top:8svh;
+
+        transform:
+        translate(
+            calc(var(--gallery-progress) * -95vw),
+            calc(var(--gallery-progress) * -48svh)
+        );
+    }
+
+    .left-img{
+        width:42vw;
+        height:32svh;
+        left:6vw;
+        top:50svh;
+
+        transform:
+        translate(
+            calc(var(--gallery-progress) * -78vw),
+            calc(var(--gallery-progress) * 38svh)
+        );
+    }
+
+    .featured-wrap{
+        width:62vw;
+        height:48svh;
+
+        transform:
+        translate(-50%,-50%)
+        scale(calc(1 + var(--gallery-progress) * 1.45));
+    }
+
+    .featured-text span{
+        font-size:.62rem;
+        letter-spacing:3px;
+        margin-bottom:12px;
+    }
+
+    .featured-text h2{
+        font-size:clamp(1.2rem,8vw,2.4rem);
+        max-width:88%;
+    }
+
+    .right-img{
+        width:43vw;
+        height:42svh;
+        right:5vw;
+        top:27svh;
+
+        transform:
+        translate(
+            calc(var(--gallery-progress) * 82vw),
+            calc(var(--gallery-progress) * -36svh)
+        );
+    }
+
+    .bottom-wide{
+        width:80vw;
+        height:20svh;
+        left:10vw;
+        bottom:7svh;
+
+        transform:
+        translateY(calc(var(--gallery-progress) * 46svh));
+    }
+
     .reviews-section,
     .contact-section{
         display:block;
+    }
+
+    .reviews-section{
+        min-height:auto;
     }
 
     .review-left,
@@ -698,7 +874,8 @@ body{
     }
 
     .review-left{
-        height:100vh;
+        height:auto;
+        overflow:hidden;
     }
 
     .review-right{
@@ -706,13 +883,46 @@ body{
         padding:80px 8vw;
     }
 
+    .review-circle{
+        right:-95vw;
+    }
+
+    .review-right h2{
+        font-size:clamp(3.2rem,15vw,6rem);
+    }
+
+    .review-image-track{
+        transform:none !important;
+    }
+
+    .review-image-track img{
+        height:78svh;
+        margin-bottom:0;
+    }
+
+    .review-text-track{
+        min-height:240px;
+    }
+
     .contact-section{
+        min-height:auto;
         padding:70px 7vw;
     }
 
     .contact-title{
         height:auto;
         margin-bottom:60px;
+    }
+
+    .contact-title span{
+        font-size:clamp(5rem,27vw,8rem);
+        line-height:.82;
+    }
+
+    .contact-form{
+        transform:none;
+        opacity:1;
+        padding-top:0;
     }
 
     .contact-top,
@@ -725,5 +935,74 @@ body{
 
     .form-wide{
         grid-column:auto;
+    }
+
+    .contact-top{
+        align-items:start;
+        margin-bottom:54px;
+    }
+
+    .contact-top nav{
+        gap:16px;
+    }
+
+    .form-grid{
+        gap:38px;
+    }
+
+    .contact-options{
+        gap:16px;
+        align-items:start;
+    }
+
+    .send-btn{
+        width:100%;
+        justify-content:space-between;
+        gap:18px;
+        padding:16px 22px;
+        letter-spacing:2px;
+        font-size:.82rem;
+    }
+
+    .send-btn span{
+        width:52px;
+        height:52px;
+        flex:0 0 52px;
+    }
+}
+
+@media (max-width:560px){
+    .navbar ul{
+        display:none;
+    }
+
+    .hero-text{
+        font-size:20vw;
+    }
+
+    .about-left,
+    .review-right{
+        padding-left:24px;
+        padding-right:24px;
+    }
+
+    .section-label{
+        letter-spacing:3px;
+    }
+
+    .client-review{
+        max-width:100%;
+    }
+
+    .client-review p{
+        font-size:.98rem;
+    }
+
+    .contact-section{
+        padding:64px 24px 78px;
+    }
+
+    .contact-top button{
+        width:max-content;
     }
 }
